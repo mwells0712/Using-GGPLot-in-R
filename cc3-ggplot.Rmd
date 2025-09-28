@@ -1,0 +1,121 @@
+---
+title: "Coding Challenge 3 PH460"
+author: "Megan Wells"
+date: "2024-09-23"
+output: html_document
+---
+PART I
+Question 1.
+```{r}
+library(tidyverse)
+library(plotly)
+library(DT)
+data <- read_csv('../../data/gapminder.csv')
+```
+Question 2. 
+By looking at the data set in my environment, the unit of observation is a countries life expectancy and GDP based off a given year. Each country has more than one observation; in fact, each country has an observation every 5 years between the years 1952 and 2007.
+
+Question 3. 
+```{r}
+DT::datatable(data)
+```
+Question 4.
+```{r}
+library(ggplot2)
+question4 <- ggplot(data, aes(x= gdpPercap, y= lifeExp)) + geom_point()
+question4
+```
+
+Question 5. 
+```{r}
+library(ggplot2)
+question5 <- ggplot(data, aes(x= gdpPercap, y= lifeExp)) + 
+  geom_point(alpha = 0.75) +
+  labs(x = 'GDP per capita', y = 'Life expectancy', title = 'Life Expectancy by GDP for Different Continents') +
+  scale_x_log10() +
+  geom_smooth(color = 'blue') 
+question5
+```
+
+Question 6.
+```{r}
+library(ggplot2)
+question6 <- ggplot(data, aes(x= gdpPercap, y= lifeExp)) + 
+  geom_point(alpha = 0.75) +
+  labs(x = 'GDP per capita', y = 'Life expectancy', title = 'Life Expectancy by GDP for Different Contine') +
+  scale_x_log10() +
+  geom_smooth(color = 'blue') + 
+  theme_classic()
+question6
+```
+
+
+Question 7.
+```{r}
+question7 <- ggplot(data, aes(x= gdpPercap, y= lifeExp)) + 
+  geom_point(alpha = 0.75) +
+  labs(x = 'GDP per capita', y = 'Life expectancy', title = 'Life Expectancy by GDP for Different Contine') +
+  scale_x_log10() +
+  geom_smooth(se = FALSE, color = 'blue') +
+  facet_wrap(~ continent) + 
+  theme_classic()
+question7
+```
+
+Question 8.
+```{r}
+fivecountry <- c('Afghanistan', 'Albania','Argentina','Australia','Belgium')
+filt <- data %>% filter(country %in% fivecountry)
+question8 <- ggplot(filt, aes(x= gdpPercap, y= lifeExp, color = country, group = country)) + 
+  geom_point(alpha = 0.75) +
+  geom_path() +
+  labs(x = 'GDP per capita', y = 'Life expectancy', title = 'Life Expectancy by GDP for Different Contine') +
+  scale_x_log10() +
+  geom_smooth(color = 'blue', se = FALSE) +
+  theme_minimal()
+question8
+```
+
+
+8b. There are a few key difference between geom_line() and geom_path(). Geom_line() connect the points based off their x values and the position from left to right. On the other hand, geom_path() connects the points based off how they appear in the data set. 
+
+Question 9.
+```{r}
+question9 <- plotly::ggplotly()
+question9
+```
+Part II
+Question 10A. As shown in the figure, facets are being used for readers to get a better understanding of each individual variable. Colors are being used, with a label key in the top; aes() can cause these colors to demonstrate different political parties. Specific companies are called attention to in order to show examples of significant data points. A scale is at the bottom of each facet to show where the least and most woke values are. Lastly, a trend line is shown to point out the outliers in the data. 
+
+Question 10B. The variables in this figure include 'Energy, chemicals and others', 'Finance', 'Consumer-facing', 'Health' and 'Technology'. This graph uses aesthetics such as color to indicate that red represents the republican party and blue represents the democratic party. Also, selected companies are pointed out based off each variable. The x axis in this figure is wokeness index ranging from least woke to most woke, whereas the y axis is the share of donations across each company. 
+
+Part III
+Question 11A.
+```{r}
+library(tidyverse)
+data(relig_income)
+
+sum(colSums(relig_income[,-1]))
+
+
+
+```
+Question 11A. By using the code above, I have found that there are 35,556 responses in this dataset. 
+
+Question 11B.
+```{r}
+relig_income <- data.frame(relig_income)
+tidy <- relig_income %>% 
+  pivot_longer(col = -religion, names_to = 'Income', values_to = 'Count') %>%
+  filter(Income !=  "Don.t.know.refused")
+tidy
+```
+Question 11C.
+```{r}
+ggplot(tidy, aes(x = Count, y = religion, fill = Income)) +
+  geom_bar(stat = 'identity', position = 'fill') +
+  scale_fill_brewer()
+```
+
+Question 11D.
+Based off what I have learned, stereotypes can often be made through misinterpretation of data. In this figure, the median annual household income is shown for each religion in the data set. However, there is no information about values such as minimum or maximum household income. This missing information can lead people to think that Jewish households make the most income annually, which may not be the case. Although bar charts are not the best since they hide outcome variability, I think stereotypes would decrease if the data included variables such as minumum/maximum (there can be more, these are just examples) annual household income. 
